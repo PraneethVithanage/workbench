@@ -14,7 +14,8 @@ import {
   CheckCircle2, 
   AlertTriangle,
   ArrowRight,
-  Layers
+  Layers,
+  Download
 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -61,6 +62,17 @@ export default function ArchitecturePage() {
     });
     setResult(res);
   }
+
+  const downloadReport = () => {
+    if (!result) return;
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(result, null, 2));
+    const downloadAnchorNode = document.createElement('a');
+    downloadAnchorNode.setAttribute("href", dataStr);
+    downloadAnchorNode.setAttribute("download", "architecture_blueprint.json");
+    document.body.appendChild(downloadAnchorNode);
+    downloadAnchorNode.click();
+    downloadAnchorNode.remove();
+  };
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground relative overflow-hidden">
@@ -255,9 +267,15 @@ export default function ArchitecturePage() {
                             {result.topPattern}
                           </CardTitle>
                         </div>
-                        <Badge className="text-lg px-4 py-1 h-auto bg-primary text-primary-foreground border-none shadow-md shadow-primary/20">
-                          Score: {result.scores[0].score}
-                        </Badge>
+                        <div className="flex flex-col items-end gap-2">
+                          <Badge className="text-lg px-4 py-1 h-auto bg-primary text-primary-foreground border-none shadow-md shadow-primary/20">
+                            Score: {result.scores[0].score}
+                          </Badge>
+                          <Button variant="outline" size="sm" onClick={downloadReport} className="gap-2 h-8 text-xs">
+                            <Download className="w-3 h-3" />
+                            Export JSON
+                          </Button>
+                        </div>
                       </div>
                     </CardHeader>
                     <CardContent className="relative z-10">
