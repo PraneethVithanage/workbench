@@ -1,32 +1,28 @@
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Server, 
-  Box, 
-  Cpu, 
-  Zap, 
-  Database, 
-  Globe, 
-  Shield, 
-  CheckCircle2, 
-  AlertTriangle,
-  ArrowRight,
-  Layers,
-  Download
-} from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { calculateArchitecture, type ArchitectureResult, type PatternType } from "@/lib/engine";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
+import { calculateArchitecture, type ArchitectureResult } from "@/lib/engine";
 import blueprintBg from "@assets/generated_images/blue_technical_blueprint_grid_background.png";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  AlertTriangle,
+  ArrowRight,
+  Box,
+  CheckCircle2,
+  Cpu,
+  Download,
+  Layers,
+  Server,
+  Zap
+} from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 
 const formSchema = z.object({
   expectedDailyUsers: z.coerce.number().min(0, "Must be a positive number"),
@@ -93,8 +89,8 @@ export default function ArchitecturePage() {
               <Layers className="h-6 w-6 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">PatternArchitect</h1>
-              <p className="text-sm text-muted-foreground font-medium">Automated Infrastructure Planning</p>
+              <h1 className="text-2xl font-bold tracking-tight">Arch Forge Wise</h1>
+              <p className="text-sm text-muted-foreground font-medium">Forge Wise Architecture Decisions</p>
             </div>
           </div>
           <div className="hidden md:flex items-center gap-2 text-xs font-mono text-muted-foreground border px-3 py-1 rounded-full bg-card shadow-sm">
@@ -128,7 +124,7 @@ export default function ArchitecturePage() {
                         <FormItem>
                           <FormLabel>Daily Active Users</FormLabel>
                           <FormControl>
-                            <Input type="number" placeholder="e.g. 10000" {...field} className="font-mono bg-background/50" />
+                            <Input type="number" min="0" placeholder="e.g. 10000" {...field} className="font-mono bg-background/50" />
                           </FormControl>
                           <FormDescription>Expected traffic volume per day.</FormDescription>
                           <FormMessage />
@@ -143,7 +139,7 @@ export default function ArchitecturePage() {
                         <FormItem>
                           <FormLabel>Peak Concurrent Uploads</FormLabel>
                           <FormControl>
-                            <Input type="number" placeholder="e.g. 500" {...field} className="font-mono bg-background/50" />
+                            <Input type="number" min="0" placeholder="e.g. 500" {...field} className="font-mono bg-background/50" />
                           </FormControl>
                           <FormDescription>Maximum simultaneous write operations.</FormDescription>
                           <FormMessage />
@@ -279,16 +275,83 @@ export default function ArchitecturePage() {
                       </div>
                     </CardHeader>
                     <CardContent className="relative z-10">
-                      <p className="text-lg text-muted-foreground leading-relaxed">
-                        Based on your requirements for <span className="font-semibold text-foreground">{form.getValues().expectedDailyUsers.toLocaleString()} users</span> and <span className="font-semibold text-foreground">{form.getValues().concurrentUploads.toLocaleString()} concurrent uploads</span>, the {result.topPattern} pattern offers the best balance of {
-                          result.topPattern === 'microservices' ? 'scalability and flexibility' :
-                          result.topPattern === 'serverless' ? 'cost-efficiency and scaling' :
-                          result.topPattern === 'event-driven' ? 'asynchronous throughput' :
-                          'simplicity and maintainability'
-                        }.
+                      <p className="text-lg text-muted-foreground leading-relaxed mb-4">
+                        {result.rationale}
                       </p>
                     </CardContent>
                   </Card>
+
+                  {/* Design Rationale Card */}
+                  <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
+                    <CardHeader>
+                      <CardTitle className="text-base flex items-center gap-2">
+                        <Cpu className="w-4 h-4 text-blue-600" />
+                        Architecture Diagram
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <div className="bg-white p-4 rounded-lg border border-blue-100 font-mono text-xs overflow-x-auto">
+                        <pre className="whitespace-pre">{result.mermaidDiagram}</pre>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">
+                        💡 Copy this Mermaid diagram to visualize in tools like Mermaid Live Editor
+                      </p>
+                    </CardContent>
+                  </Card>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {/* Benefits */}
+                    <Card className="bg-white/60 backdrop-blur-sm border-l-4 border-l-green-500">
+                      <CardHeader>
+                        <CardTitle className="text-base flex items-center gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-green-600" />
+                          Key Benefits
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <ul className="space-y-2">
+                          {result.benefits.map((benefit, i) => (
+                            <motion.li 
+                              initial={{ opacity: 0, x: -10 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: i * 0.05 }}
+                              key={`benefit-${i}`}
+                              className="flex items-start gap-3 text-sm"
+                            >
+                              <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
+                              <span>{benefit}</span>
+                            </motion.li>
+                          ))}
+                        </ul>
+                      </CardContent>
+                    </Card>
+
+                    {/* Tradeoffs */}
+                    <Card className="bg-white/60 backdrop-blur-sm border-l-4 border-l-orange-500">
+                      <CardHeader>
+                        <CardTitle className="text-base flex items-center gap-2">
+                          <Zap className="w-4 h-4 text-orange-600" />
+                          Tradeoffs to Consider
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <ul className="space-y-2">
+                          {result.tradeoffs.map((tradeoff, i) => (
+                            <motion.li 
+                              initial={{ opacity: 0, x: -10 }}
+                              animate={{ opacity: 1, x: 0 }}
+                              transition={{ delay: i * 0.05 }}
+                              key={`tradeoff-${i}`}
+                              className="flex items-start gap-3 text-sm text-muted-foreground"
+                            >
+                              <div className="w-1.5 h-1.5 rounded-full bg-orange-500 shrink-0 mt-2"></div>
+                              <span>{tradeoff}</span>
+                            </motion.li>
+                          ))}
+                        </ul>
+                      </CardContent>
+                    </Card>
+                  </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <Card className="bg-white/60 backdrop-blur-sm border-l-4 border-l-primary">

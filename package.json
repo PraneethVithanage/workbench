@@ -1,8 +1,25 @@
 {
-  "name": "rest-express",
+  "name": "archforgewise",
   "version": "1.0.0",
+  "description": "ArchForgeWise (AFW) - AI-powered Software Architecture Design Automation Workbench",
   "type": "module",
   "license": "MIT",
+  "author": "Priyankara H.V.P. & Nisais N",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PraneethVithanage/workbench.git"
+  },
+  "keywords": [
+    "archforgewise",
+    "afw",
+    "software-architecture",
+    "design-automation",
+    "pattern-matching",
+    "architecture-patterns",
+    "microservices",
+    "serverless",
+    "expert-system"
+  ],
   "scripts": {
     "dev:client": "vite dev --port 5000",
     "dev": "NODE_ENV=development tsx server/index.ts",
